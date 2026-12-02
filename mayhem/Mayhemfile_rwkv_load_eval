@@ -1,0 +1,12 @@
+project: savantenvs/rwkv.cpp
+target: rwkv-load-eval
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/rwkv-load-eval/testsuite
+cmds:
+  - cmd: /mayhem/fuzz_rwkv_load_eval
+    libfuzzer: true
+    timeout: 30
+    # Mayhem caps libFuzzer inputs at 8192 bytes unless told otherwise; the seed models are
+    # 12-187 KB and only load whole, so allow 256 KiB.
+    max_length: 262144
